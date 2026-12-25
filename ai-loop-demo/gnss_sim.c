@@ -25,7 +25,7 @@ int main() {
         // BUG: 신호 끊김 시 DR 전파 없음, 마지막 위치 고정
         double err = fabs(v.x - est_x);
         if (t % 10 == 0)
-            printf("t=%2d true=%.0f est=%.0f err=%.0fm cn0=%.0f\n", t, v.x, est_x, err, f.cn0);
+            printf("t=%2d true=%.0f est=%.0f err=%.0fm cn0=%.0f quality=%s\n", t, v.x, est_x, err, f.cn0, f.valid?"GNSS":"DR");
     }
     return 0;
 }

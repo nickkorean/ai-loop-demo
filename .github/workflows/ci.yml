@@ -7,5 +7,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build
         run: gcc -o gnss_sim ai-loop-demo/gnss_sim.c -lm
-      - name: Run
-        run: ./gnss_sim
+      - name: Test
+        run: |
+          ./gnss_sim > out.txt
+          max_err=$(grep -o 'err=[0-9]*' out.txt | sed 's/err=//' | sort -n | tail -1)
+          echo "max_err=${max_err}m"
+          if [ "$max_err" -le 50 ]; then echo PASS; else echo FAIL; exit 1; fi
